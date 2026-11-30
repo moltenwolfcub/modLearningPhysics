@@ -1,5 +1,7 @@
 {
   "item.physics.electron": "Electron",
 
+  "block.physics.lab_wall": "Lab Wall",
+
   "creativeTab.physics": "Physics"
 }

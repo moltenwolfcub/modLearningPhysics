@@ -33,6 +33,8 @@ public class Items {
             .title(Component.translatable("creativeTab.physics"))
             .displayItems((_, output) -> {
                 output.accept(ELECTRON);
+
+                output.accept(Blocks.LAB_WALL);
             })
             .build();
 

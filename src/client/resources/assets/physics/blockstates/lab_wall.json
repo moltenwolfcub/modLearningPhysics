@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "physics:block/lab_wall"
+    }
+  }
+}
