@@ -1,10 +1,13 @@
 package com.moltenwolfcub.physics.client;
 
+import com.moltenwolfcub.physics.Menus;
+import com.moltenwolfcub.physics.client.screens.IoniserScreen;
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.gui.screens.MenuScreens;
 
 public class PhysicsClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
-		// This entrypoint is suitable for setting up client-specific logic, such as rendering.
+		MenuScreens.register(Menus.IONISER, IoniserScreen::new);
 	}
 }

@@ -2,6 +2,7 @@
   "item.physics.electron": "Electron",
 
   "block.physics.lab_wall": "Lab Wall",
+  "block.physics.ioniser": "Ioniser",
 
   "creativeTab.physics": "Physics"
 }

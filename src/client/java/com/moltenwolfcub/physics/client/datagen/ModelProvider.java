@@ -17,6 +17,7 @@ public class ModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         blockModelGenerators.createTrivialCube(Blocks.LAB_WALL);
+        blockModelGenerators.createTrivialCube(Blocks.IONISER);
     }
 
     @Override

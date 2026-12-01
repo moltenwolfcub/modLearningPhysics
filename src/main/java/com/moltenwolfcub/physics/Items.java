@@ -35,6 +35,7 @@ public class Items {
                 output.accept(ELECTRON);
 
                 output.accept(Blocks.LAB_WALL);
+                output.accept(Blocks.IONISER);
             })
             .build();
 
