@@ -1,6 +1,7 @@
 package com.moltenwolfcub.physics.block;
 
 import com.moltenwolfcub.physics.Blocks;
+import com.moltenwolfcub.physics.Items;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
@@ -25,6 +26,10 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     private static final int[] SLOTS_FOR_UP = new int[]{SLOT_INPUT};
     private static final int[] SLOTS_FOR_DOWN = new int[]{SLOT_RESULT};
     private static final int[] SLOTS_FOR_SIDES = new int[]{SLOT_CHARGE};
+    private int progress;
+    private int maxProgress;
+    private int charge;
+
 
     public IoniserBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(Blocks.IONISER_BLOCK_ENTITY, worldPosition, blockState);
@@ -74,6 +79,19 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     @Override
     public boolean canTakeItemThroughFace(int slot, @NonNull ItemStack itemStack, @NonNull Direction direction) {
         return true;
+    }
+
+    @Override
+    public boolean canPlaceItem(final int slot, final @NonNull ItemStack itemStack) {
+        if (slot == SLOT_RESULT) {
+            return false;
+        } else if (slot == SLOT_INPUT) {
+            return true;
+        } else if (slot == SLOT_CHARGE) {
+            return itemStack.is(Items.ELECTRON);
+        } else {
+            return false;
+        }
     }
 
     @Override

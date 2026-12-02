@@ -21,8 +21,6 @@ public class IoniserMenu extends AbstractContainerMenu {
     private static final int INVENTORY_START = CONTAINER_END;
     private static final int INVENTORY_END = INVENTORY_START + Inventory.INVENTORY_SIZE;
 
-    private static final int CONTAINER_START_X = 62;
-    private static final int CONTAINER_START_Y = 17;
     private static final int INVENTORY_START_X = 8;
     private static final int INVENTORY_START_Y = 84;
 
@@ -45,9 +43,9 @@ public class IoniserMenu extends AbstractContainerMenu {
     }
 
     private void addContainerSlots() {
-        this.addSlot(new Slot(this.container, SLOT_INPUT, CONTAINER_START_X, CONTAINER_START_Y));
-        this.addSlot(new Slot(this.container, SLOT_CHARGE, CONTAINER_START_X + SLOT_SIZE, CONTAINER_START_Y));
-        this.addSlot(new Slot(this.container, SLOT_RESULT, CONTAINER_START_X + 2*SLOT_SIZE, CONTAINER_START_Y));
+        this.addSlot(new Slot(this.container, SLOT_INPUT, 40, 29));
+        this.addSlot(new Slot(this.container, SLOT_CHARGE, 76, 56));
+        this.addSlot(new Slot(this.container, SLOT_RESULT, 121, 29));
     }
 
     @Override
