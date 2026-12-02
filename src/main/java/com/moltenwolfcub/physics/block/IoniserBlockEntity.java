@@ -10,7 +10,9 @@ import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
@@ -19,7 +21,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public class IoniserBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
-    private NonNullList<ItemStack> items = NonNullList.withSize(3, ItemStack.EMPTY);
+    private NonNullList<ItemStack> items;
     protected static final int SLOT_INPUT = 0;
     protected static final int SLOT_CHARGE = 1;
     protected static final int SLOT_RESULT = 2;
@@ -29,10 +31,45 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     private int progress;
     private int maxProgress;
     private int charge;
+    protected final ContainerData dataAccess;
 
 
     public IoniserBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(Blocks.IONISER_BLOCK_ENTITY, worldPosition, blockState);
+        this.items = NonNullList.withSize(3, ItemStack.EMPTY);
+        this.dataAccess = new ContainerData() {
+            @Override
+            public int get(int dataId) {
+                switch (dataId) {
+                    case 0 -> {
+                        return progress;
+                    }
+                    case 1 -> {
+                        return maxProgress;
+                    }
+                    case 2 -> {
+                        return charge;
+                    }
+                    default -> {
+                        return 0;
+                    }
+                }
+            }
+
+            @Override
+            public void set(int dataId, int value) {
+                switch (dataId) {
+                    case 0 -> progress = value;
+                    case 1 -> maxProgress = value;
+                    case 2 -> charge = value;
+                }
+            }
+
+            @Override
+            public int getCount() {
+                return 3;
+            }
+        };
     }
 
     @Override
@@ -54,10 +91,16 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     protected void loadAdditional(@NonNull ValueInput input) {
         super.loadAdditional(input);
         ContainerHelper.loadAllItems(input, this.items);
+        this.progress = input.getIntOr("progress", 0);
+        this.maxProgress = input.getIntOr("maxProgress", 0);
+        this.charge = input.getIntOr("charge", 0);
     }
 
     @Override
     protected void saveAdditional(@NonNull ValueOutput output) {
+        output.putInt("charge", this.charge);
+        output.putInt("maxProgress", this.maxProgress);
+        output.putInt("progress", this.progress);
         ContainerHelper.saveAllItems(output, this.items);
         super.saveAdditional(output);
     }
@@ -101,6 +144,12 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
 
     @Override
     protected @NonNull AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
-        return new IoniserMenu(containerId, inventory, this);
+        return new IoniserMenu(containerId, inventory, this, this.dataAccess);
+    }
+
+    public static void tick(Level level, BlockPos pos, BlockState state, IoniserBlockEntity blockEntity) {
+        if (level.isClientSide()) {
+            return;
+        }
     }
 }

@@ -6,6 +6,8 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jspecify.annotations.NonNull;
@@ -25,21 +27,38 @@ public class IoniserMenu extends AbstractContainerMenu {
     private static final int INVENTORY_START_Y = 84;
 
     private final Container container;
+    private final ContainerData data;
 
 
     public IoniserMenu(final int containerId, final Inventory inventory) {
-        this(containerId, inventory, new SimpleContainer(SLOTS_COUNT));
+        this(containerId, inventory, new SimpleContainer(SLOTS_COUNT), new SimpleContainerData(3));
     }
 
-    public IoniserMenu(final int containerId, final Inventory inventory, final Container container) {
+    public IoniserMenu(final int containerId, final Inventory inventory, final Container container, final ContainerData data) {
         super(Menus.IONISER, containerId);
         checkContainerSize(container, SLOTS_COUNT);
+        checkContainerDataCount(data, 3);
         this.container = container;
+        this.data = data;
 
         this.container.startOpen(inventory.player);
 
         this.addContainerSlots();
         this.addStandardInventorySlots(inventory, INVENTORY_START_X, INVENTORY_START_Y);
+
+        this.addDataSlots(data);
+    }
+
+    public int getScaledProgress() {
+        int progress = this.data.get(0);
+        int maxProgress = this.data.get(1);
+        int progressArrowSize = 47;
+
+        return maxProgress !=0 && progress != 0 ? progress * progressArrowSize / maxProgress : 0;
+    }
+
+    public int getCharge() {
+        return this.data.get(2);
     }
 
     private void addContainerSlots() {
