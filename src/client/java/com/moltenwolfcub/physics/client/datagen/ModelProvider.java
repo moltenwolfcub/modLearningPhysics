@@ -7,7 +7,6 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
-import org.jspecify.annotations.NonNull;
 
 public class ModelProvider extends FabricModelProvider {
     public ModelProvider(FabricPackOutput output) {
@@ -26,7 +25,7 @@ public class ModelProvider extends FabricModelProvider {
     }
 
     @Override
-    public @NonNull String getName() {
+    public String getName() {
         return "PhysicsModelProvider";
     }
 }

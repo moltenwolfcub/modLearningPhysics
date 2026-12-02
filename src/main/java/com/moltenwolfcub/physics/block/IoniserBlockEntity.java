@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 public class IoniserBlockEntity extends BaseContainerBlockEntity implements WorldlyContainer {
@@ -73,12 +72,12 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override
-    public @NonNull NonNullList<ItemStack> getItems() {
+    public NonNullList<ItemStack> getItems() {
         return this.items;
     }
 
     @Override
-    protected void setItems(@NonNull NonNullList<ItemStack> items) {
+    protected void setItems(NonNullList<ItemStack> items) {
         this.items=items;
     }
 
@@ -88,7 +87,7 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override
-    protected void loadAdditional(@NonNull ValueInput input) {
+    protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         ContainerHelper.loadAllItems(input, this.items);
         this.progress = input.getIntOr("progress", 0);
@@ -97,7 +96,7 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override
-    protected void saveAdditional(@NonNull ValueOutput output) {
+    protected void saveAdditional(ValueOutput output) {
         output.putInt("charge", this.charge);
         output.putInt("maxProgress", this.maxProgress);
         output.putInt("progress", this.progress);
@@ -106,7 +105,7 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override
-    public int @NonNull [] getSlotsForFace(@NonNull Direction direction) {
+    public int[] getSlotsForFace(Direction direction) {
         if (direction == Direction.DOWN) {
             return SLOTS_FOR_DOWN;
         } else {
@@ -115,17 +114,17 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override
-    public boolean canPlaceItemThroughFace(int slot, @NonNull ItemStack itemStack, @Nullable Direction direction) {
+    public boolean canPlaceItemThroughFace(int slot, ItemStack itemStack, @Nullable Direction direction) {
         return this.canPlaceItem(slot, itemStack);
     }
 
     @Override
-    public boolean canTakeItemThroughFace(int slot, @NonNull ItemStack itemStack, @NonNull Direction direction) {
+    public boolean canTakeItemThroughFace(int slot, ItemStack itemStack, Direction direction) {
         return true;
     }
 
     @Override
-    public boolean canPlaceItem(final int slot, final @NonNull ItemStack itemStack) {
+    public boolean canPlaceItem(final int slot, final ItemStack itemStack) {
         if (slot == SLOT_RESULT) {
             return false;
         } else if (slot == SLOT_INPUT) {
@@ -138,12 +137,12 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     }
 
     @Override
-    protected @NonNull Component getDefaultName() {
+    protected Component getDefaultName() {
         return Component.translatable("block.physics.ioniser");
     }
 
     @Override
-    protected @NonNull AbstractContainerMenu createMenu(int containerId, @NonNull Inventory inventory) {
+    protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
         return new IoniserMenu(containerId, inventory, this, this.dataAccess);
     }
 

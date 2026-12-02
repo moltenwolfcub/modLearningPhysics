@@ -10,7 +10,6 @@ import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
-import org.jspecify.annotations.NonNull;
 
 public class IoniserMenu extends AbstractContainerMenu {
     protected static final int SLOT_INPUT = 0;
@@ -68,7 +67,7 @@ public class IoniserMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public @NonNull ItemStack quickMoveStack(@NonNull Player player, int slotIndex) {
+    public ItemStack quickMoveStack(Player player, int slotIndex) {
         Slot slot = this.slots.get(slotIndex);
 
         if (!slot.hasItem()) {
@@ -103,12 +102,12 @@ public class IoniserMenu extends AbstractContainerMenu {
     }
 
     @Override
-    public boolean stillValid(@NonNull Player player) {
+    public boolean stillValid(Player player) {
         return this.container.stillValid(player);
     }
 
     @Override
-    public void removed(@NonNull Player player) {
+    public void removed(Player player) {
         super.removed(player);
         this.container.stopOpen(player);
     }
