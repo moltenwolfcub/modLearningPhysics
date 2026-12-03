@@ -1,0 +1,9 @@
+{
+  "type": "physics:ionising",
+  "ingredient": "minecraft:redstone",
+  "result": {
+    "id": "physics:ionised_powder"
+  },
+  "charge_cost": 1,
+  "processing_time": 10
+}

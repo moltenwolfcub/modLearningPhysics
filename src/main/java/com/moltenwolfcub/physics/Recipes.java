@@ -1,6 +1,7 @@
 package com.moltenwolfcub.physics;
 
 import com.moltenwolfcub.physics.recipe.IoniserRecipe;
+import net.fabricmc.fabric.api.recipe.v1.sync.RecipeSynchronization;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.crafting.RecipeSerializer;
@@ -20,5 +21,6 @@ public class Recipes {
     );
 
     public static void initialize() {
+        RecipeSynchronization.synchronizeRecipeSerializer(IONISING_SERIALIZER);
     }
 }
