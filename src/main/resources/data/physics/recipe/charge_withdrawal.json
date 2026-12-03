@@ -1,0 +1,10 @@
+{
+  "type": "physics:ionising",
+  "ingredient": "physics:electron",
+  "result": {
+    "id": "physics:electron",
+    "count": 2
+  },
+  "charge_cost": 1,
+  "processing_time": 1
+}
