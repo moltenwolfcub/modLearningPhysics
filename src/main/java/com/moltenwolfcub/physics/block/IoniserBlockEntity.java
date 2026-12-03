@@ -192,6 +192,15 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
     private static void craftItem(IoniserBlockEntity entity) {
         entity.progress=0;
         entity.charge--;
+
+        ItemStack outputStack = entity.items.get(SLOT_RESULT);
+        if (outputStack.isEmpty()) {
+            entity.items.set(SLOT_RESULT, new ItemStack(Items.IONISED_POWDER, 1));
+        } else {
+            outputStack.grow(1);
+        }
+
+        entity.items.get(SLOT_INPUT).shrink(1);
     }
 
     private void resetProgress() {

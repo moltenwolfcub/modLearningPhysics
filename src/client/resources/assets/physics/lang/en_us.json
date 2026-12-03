@@ -1,5 +1,6 @@
 {
   "item.physics.electron": "Electron",
+  "item.physics.ionised_powder": "Ionised Powder",
 
   "block.physics.lab_wall": "Lab Wall",
   "block.physics.ioniser": "Ioniser",

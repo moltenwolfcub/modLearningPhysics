@@ -25,14 +25,17 @@ public class Items {
 
 
     public static final ResourceKey<Item> ID_ELECTRON = createId("electron");
+    public static final ResourceKey<Item> ID_IONISED_POWDER = createId("ionised_powder");
     public static final ResourceKey<CreativeModeTab> ID_CREATIVE_TAB = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Physics.id("physics_tab"));
 
     public static final Item ELECTRON = register(ID_ELECTRON, Item::new, new Item.Properties());
+    public static final Item IONISED_POWDER = register(ID_IONISED_POWDER, Item::new, new Item.Properties());
     public static final CreativeModeTab CREATIVE_TAB = FabricCreativeModeTab.builder()
             .icon(() -> new ItemStack(ELECTRON))
             .title(Component.translatable("creativeTab.physics"))
             .displayItems((_, output) -> {
                 output.accept(ELECTRON);
+                output.accept(IONISED_POWDER);
 
                 output.accept(Blocks.LAB_WALL);
                 output.accept(Blocks.IONISER);

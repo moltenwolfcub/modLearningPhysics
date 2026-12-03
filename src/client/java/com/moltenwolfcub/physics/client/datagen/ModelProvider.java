@@ -23,6 +23,7 @@ public class ModelProvider extends FabricModelProvider {
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators) {
         itemModelGenerators.generateFlatItem(Items.ELECTRON, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(Items.IONISED_POWDER, ModelTemplates.FLAT_ITEM);
     }
 
     @Override
