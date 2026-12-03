@@ -38,7 +38,7 @@ public class Blocks {
     public static final BlockItemId ID_IONISER = createId("ioniser");
 
     public static final Block LAB_WALL = register(ID_LAB_WALL, Block::new, BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.QUARTZ_BLOCK));
-    public static final Block IONISER = register(ID_IONISER, IoniserBlock::new, BlockBehaviour.Properties.of());
+    public static final Block IONISER = register(ID_IONISER, IoniserBlock::new, BlockBehaviour.Properties.of().noOcclusion());
 
     public static final BlockEntityType<IoniserBlockEntity> IONISER_BLOCK_ENTITY = register("ioniser", IoniserBlockEntity::new, IONISER);
 

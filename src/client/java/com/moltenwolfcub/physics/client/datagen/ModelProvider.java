@@ -2,6 +2,7 @@ package com.moltenwolfcub.physics.client.datagen;
 
 import com.moltenwolfcub.physics.Blocks;
 import com.moltenwolfcub.physics.Items;
+import com.moltenwolfcub.physics.Physics;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -16,7 +17,7 @@ public class ModelProvider extends FabricModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators) {
         blockModelGenerators.createTrivialCube(Blocks.LAB_WALL);
-        blockModelGenerators.createTrivialCube(Blocks.IONISER);
+        blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(Blocks.IONISER, BlockModelGenerators.plainVariant(Physics.id("block/ioniser"))));
     }
 
     @Override
