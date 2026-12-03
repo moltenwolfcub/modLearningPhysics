@@ -150,5 +150,51 @@ public class IoniserBlockEntity extends BaseContainerBlockEntity implements Worl
         if (level.isClientSide()) {
             return;
         }
+
+        if (hasChargeItem(blockEntity)) {
+            ItemStack chargeSlot = blockEntity.items.get(SLOT_CHARGE);
+            blockEntity.charge++;
+            chargeSlot.shrink(1);
+            if (chargeSlot.isEmpty()) {
+                blockEntity.setItem(SLOT_CHARGE, ItemStack.EMPTY);
+            }
+            blockEntity.setChanged();
+        }
+
+        if (hasRecipe(blockEntity) ) {
+            if (blockEntity.charge > 0) {
+                blockEntity.progress++;
+                setChanged(level, pos, state);
+
+                if (blockEntity.progress > blockEntity.maxProgress) {
+                    craftItem(blockEntity);
+                    setChanged(level, pos, state);
+                }
+            } else if (blockEntity.progress > 0) {
+                blockEntity.progress--;
+                setChanged(level, pos, state);
+            }
+        } else if (blockEntity.progress > 0) {
+            blockEntity.resetProgress();
+            setChanged(level, pos, state);
+        }
+    }
+
+    private static boolean hasChargeItem(IoniserBlockEntity blockEntity) {
+        return blockEntity.items.get(SLOT_CHARGE).is(Items.ELECTRON) && blockEntity.items.get(SLOT_CHARGE).getCount()>0;
+    }
+
+    private static boolean hasRecipe(IoniserBlockEntity entity) {
+        ItemStack inputStack = entity.items.get(SLOT_INPUT);
+        return inputStack.is(net.minecraft.world.item.Items.REDSTONE);
+    }
+
+    private static void craftItem(IoniserBlockEntity entity) {
+        entity.progress=0;
+        entity.charge--;
+    }
+
+    private void resetProgress() {
+        this.progress = 0;
     }
 }
