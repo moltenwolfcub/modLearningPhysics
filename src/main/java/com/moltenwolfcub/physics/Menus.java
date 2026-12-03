@@ -13,4 +13,7 @@ public class Menus {
     public static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> constructor) {
         return Registry.register(BuiltInRegistries.MENU, Physics.id(name), new MenuType<>(constructor, FeatureFlagSet.of()));
     }
+
+    public static void initialize() {
+    }
 }

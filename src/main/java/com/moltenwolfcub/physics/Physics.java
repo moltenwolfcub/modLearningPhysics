@@ -17,6 +17,8 @@ public class Physics implements ModInitializer {
 		LOGGER.info("Initialising physics mod");
 		Items.initialize();
 		Blocks.initialize();
+		Menus.initialize();
+		Recipes.initialize();
 	}
 
 	public static Identifier id(String path) {
