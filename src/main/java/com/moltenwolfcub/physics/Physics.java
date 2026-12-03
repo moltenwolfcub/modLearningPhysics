@@ -19,6 +19,7 @@ public class Physics implements ModInitializer {
 		Blocks.initialize();
 		Menus.initialize();
 		Recipes.initialize();
+		DataComponents.initialize();
 	}
 
 	public static Identifier id(String path) {
